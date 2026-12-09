@@ -1,0 +1,833 @@
+[
+    {
+        "id": "deb83a57b8da7848",
+        "type": "tab",
+        "label": "BioReactor",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "3ece40ab91bc4dee",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "9f8ce664191a0ce3",
+        "type": "ui-theme",
+        "name": "Earthy",
+        "colors": {
+            "surface": "#E7D8C9",
+            "primary": "#4C7972",
+            "bgPage": "#87826E",
+            "groupBg": "#87826E",
+            "groupOutline": "#87826E"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "16px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "2ff30c6375b79211",
+        "type": "ui-page",
+        "name": "Home",
+        "ui": "3ece40ab91bc4dee",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "9f8ce664191a0ce3",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "c0ffee0000000001",
+        "type": "ui-group",
+        "name": "Header",
+        "page": "2ff30c6375b79211",
+        "width": "12",
+        "height": "2",
+        "order": 1,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "9c8f4b36b3e2e88b",
+        "type": "ui-group",
+        "name": "Temperature",
+        "page": "2ff30c6375b79211",
+        "width": "4",
+        "height": "11",
+        "order": 2,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "e46294864d8fd19a",
+        "type": "ui-group",
+        "name": "pH Level",
+        "page": "2ff30c6375b79211",
+        "width": "4",
+        "height": "11",
+        "order": 3,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "90a21e98998b3441",
+        "type": "ui-group",
+        "name": "Stirring",
+        "page": "2ff30c6375b79211",
+        "width": "4",
+        "height": "11",
+        "order": 4,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "8fda1ccd47678630",
+        "type": "mqtt-broker",
+        "name": "MQTT",
+        "broker": "localhost",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "ce8a85e3c651f990",
+        "type": "function",
+        "z": "deb83a57b8da7848",
+        "name": "Fake Temperature",
+        "func": "var fakeTemp = Math.round((30 + Math.random() * 2) * 100) / 100;\nfakeTemp = Number(fakeTemp.toFixed(2));\n\nmsg.payload = fakeTemp;   // fake temperature between 30 and 32°C\nmsg.topic = \"temperature\";\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "71cb18b8bcfaf9b5",
+        "type": "inject",
+        "z": "deb83a57b8da7848",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 320,
+        "wires": [
+            [
+                "ce8a85e3c651f990"
+            ]
+        ]
+    },
+    {
+        "id": "114927d6036cadc6",
+        "type": "function",
+        "z": "deb83a57b8da7848",
+        "name": "Take rolling mean of 5",
+        "func": "// Rolling mean of the last 5 readings, kept separately for each topic\nconst WINDOW = 5;\nconst key = \"readings_\" + msg.topic;\n\nconst value = Number(msg.payload);\nif (!Number.isFinite(value)) {\n    return null;                       // ignore non-numeric messages\n}\n\nlet readings = context.get(key) || [];\nreadings.push(value);\nif (readings.length > WINDOW) {\n    readings.shift();                  // drop the oldest\n}\ncontext.set(key, readings);\n\nconst mean = readings.reduce((a, b) => a + b, 0) / readings.length;\n\nmsg.payload = Math.round(mean * 100) / 100;   // 2 decimal places\nmsg.topic = msg.topic + \" (mean of last \" + WINDOW + \")\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 600,
+        "y": 320,
+        "wires": [
+            [
+                "d219127d7e3b4703"
+            ]
+        ]
+    },
+    {
+        "id": "7cc81efcdfe9defd",
+        "type": "function",
+        "z": "deb83a57b8da7848",
+        "name": "Fake pH",
+        "func": "var fakePH = Math.round((4.5 + Math.random() * 3) * 100) / 100;\nfakePH = Number(fakePH.toFixed(2));\n\nmsg.payload = fakePH;   // fake pH between 4.5 and 7.5\nmsg.topic = \"pH\";\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 280,
+        "y": 700,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2efe59b50b43ca01",
+        "type": "inject",
+        "z": "deb83a57b8da7848",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 110,
+        "y": 700,
+        "wires": [
+            [
+                "7cc81efcdfe9defd"
+            ]
+        ]
+    },
+    {
+        "id": "307cd9d9c0bbb6dc",
+        "type": "function",
+        "z": "deb83a57b8da7848",
+        "name": "Take rolling mean of 5",
+        "func": "// Rolling mean of the last 5 readings, kept separately for each topic\nconst WINDOW = 5;\nconst key = \"readings_\" + msg.topic;\n\nconst value = Number(msg.payload);\nif (!Number.isFinite(value)) {\n    return null;                       // ignore non-numeric messages\n}\n\nlet readings = context.get(key) || [];\nreadings.push(value);\nif (readings.length > WINDOW) {\n    readings.shift();                  // drop the oldest\n}\ncontext.set(key, readings);\n\nconst mean = readings.reduce((a, b) => a + b, 0) / readings.length;\n\nmsg.payload = Math.round(mean * 100) / 100;   // 2 decimal places\nmsg.topic = msg.topic + \" (mean of last \" + WINDOW + \")\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 600,
+        "y": 580,
+        "wires": [
+            [
+                "ed5b5b9a6b6f42c3"
+            ]
+        ]
+    },
+    {
+        "id": "636d29df2f0d799b",
+        "type": "function",
+        "z": "deb83a57b8da7848",
+        "name": "Fake motorSpeed",
+        "func": "var fakeMotorSpeed = Math.round((450 + Math.random() * 100));\nfakeMotorSpeed = Number(fakeMotorSpeed.toFixed(2));\n\nmsg.payload = fakeMotorSpeed;   // fake pH between 4.5 and 7.5\nmsg.topic = \"stirringSpeed\";\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 960,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "cc57d87269d5a334",
+        "type": "function",
+        "z": "deb83a57b8da7848",
+        "name": "Take rolling mean of 5",
+        "func": "// Rolling mean of the last 5 readings, kept separately for each topic\nconst WINDOW = 5;\nconst key = \"readings_\" + msg.topic;\n\nconst value = Number(msg.payload);\nif (!Number.isFinite(value)) {\n    return null;                       // ignore non-numeric messages\n}\n\nlet readings = context.get(key) || [];\nreadings.push(value);\nif (readings.length > WINDOW) {\n    readings.shift();                  // drop the oldest\n}\ncontext.set(key, readings);\n\nconst mean = readings.reduce((a, b) => a + b, 0) / readings.length;\n\nmsg.payload = Math.round(mean * 100) / 100;   // 2 decimal places\nmsg.topic = msg.topic + \" (mean of last \" + WINDOW + \")\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 580,
+        "y": 960,
+        "wires": [
+            [
+                "4524d1204d70ec89"
+            ]
+        ]
+    },
+    {
+        "id": "1f1b0f733923de1b",
+        "type": "inject",
+        "z": "deb83a57b8da7848",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 960,
+        "wires": [
+            [
+                "636d29df2f0d799b"
+            ]
+        ]
+    },
+    {
+        "id": "5a342f8473df3493",
+        "type": "mqtt in",
+        "z": "deb83a57b8da7848",
+        "name": "",
+        "topic": "bioreactor/temperature",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "8fda1ccd47678630",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 240,
+        "wires": [
+            [
+                "114927d6036cadc6",
+                "d2ec8efc7b0875bc",
+                "d219127d7e3b4703",
+                "e3977ec932d30ca4"
+            ]
+        ]
+    },
+    {
+        "id": "d2ec8efc7b0875bc",
+        "type": "debug",
+        "z": "deb83a57b8da7848",
+        "name": "debug temperature",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 430,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "5b70c35afd49738f",
+        "type": "mqtt in",
+        "z": "deb83a57b8da7848",
+        "name": "",
+        "topic": "bioreactor/pH",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "8fda1ccd47678630",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 500,
+        "wires": [
+            [
+                "062167491f01a99c",
+                "307cd9d9c0bbb6dc",
+                "ed5b5b9a6b6f42c3",
+                "e3977ec932d30ca4"
+            ]
+        ]
+    },
+    {
+        "id": "062167491f01a99c",
+        "type": "debug",
+        "z": "deb83a57b8da7848",
+        "name": "debug pH",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 380,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "daea1eeb0c5e381e",
+        "type": "mqtt in",
+        "z": "deb83a57b8da7848",
+        "name": "",
+        "topic": "bioreactor/motorSpeed",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "8fda1ccd47678630",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 100,
+        "y": 860,
+        "wires": [
+            [
+                "296439ead43cc8a5",
+                "cc57d87269d5a334",
+                "4524d1204d70ec89",
+                "e3977ec932d30ca4"
+            ]
+        ]
+    },
+    {
+        "id": "296439ead43cc8a5",
+        "type": "debug",
+        "z": "deb83a57b8da7848",
+        "name": "debug motorSpeed",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 340,
+        "y": 860,
+        "wires": []
+    },
+    {
+        "id": "a63d53c0a5a4b174",
+        "type": "ui-template",
+        "z": "deb83a57b8da7848",
+        "group": "c0ffee0000000001",
+        "page": "",
+        "ui": "",
+        "name": "Header",
+        "order": 1,
+        "width": "12",
+        "height": "2",
+        "head": "",
+        "format": "<template>\n  <header class=\"brh\">\n    <h1>BIOREACTOR CONTROL</h1>\n    <div>TB vaccine production · prototype</div>\n  </header>\n</template>\n\n<style>\n.brh { background:#4C7972; border-radius:4px; padding:16px 20px; font-family:system-ui,-apple-system,\"Segoe UI\",sans-serif; color:#E7D8C9; width:100%; height:100%; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; }\n.brh h1 { margin:0; font-size:24px; letter-spacing:.14em; color:#E7D8C9; }\n.brh div { font-size:12px; letter-spacing:.08em; text-transform:uppercase; margin-top:2px; }\n</style>\n",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1100,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d9b17f76014d9faf",
+        "type": "inject",
+        "z": "deb83a57b8da7848",
+        "name": "default Temperature setpoint",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 1,
+        "topic": "setpoint",
+        "payload": "34",
+        "payloadType": "num",
+        "x": 880,
+        "y": 360,
+        "wires": [
+            [
+                "d219127d7e3b4703"
+            ]
+        ]
+    },
+    {
+        "id": "d219127d7e3b4703",
+        "type": "function",
+        "z": "deb83a57b8da7848",
+        "name": "Panel state: Temperature",
+        "func": "// Panel state for Temperature\n// Inputs: live readings (MQTT), rolling means, and \"setpoint\" / \"clear\" from the panel.\n// Output: one state object; the panel template draws everything from it.\n// min / max = slider range\nconst CFG = {key: \"temperature\", label: \"Temperature\", unit: \"°C\", min: 25, max: 35,\n             // gauge scale (independent of the slider range above)\n             gaugeMin: 20, gaugeMax: 40,\n             step: 0.1, tol: 1.5, dec: 1,\n             // gauge bands: green = optimum 33–35 ± bandTol, yellow = one more bandTol each side\n             optLo: 33, optHi: 35, bandTol: 0.5};\n// DEFAULT_SP = starting slider target (midpoint of the optimum)\nconst DEFAULT_SP = 34, POINTS = 30;\n\nconst ctxKey = \"panel_\" + CFG.key;\nconst st = flow.get(ctxKey) || {sp: DEFAULT_SP, value: null, hist: []};\nconst topic = String(msg.topic || \"\");\n\nif (topic === \"clear\") {\n    st.hist = [];\n} else {\n    const n = Number(msg.payload);\n    if (!Number.isFinite(n)) return null;\n    if (topic === \"setpoint\") {\n        st.sp = n;\n    } else if (topic.includes(\"mean\")) {          // from \"Take rolling mean of 5\"\n        st.hist.push({t: Date.now(), v: n});\n        if (st.hist.length > POINTS) st.hist.shift();\n    } else {                                       // raw reading\n        st.value = n;\n    }\n}\nflow.set(ctxKey, st);\nreturn {payload: Object.assign({}, CFG, st, {hist: st.hist.slice()})};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1100,
+        "y": 420,
+        "wires": [
+            [
+                "ed167e95b789a768"
+            ]
+        ]
+    },
+    {
+        "id": "ed167e95b789a768",
+        "type": "ui-template",
+        "z": "deb83a57b8da7848",
+        "group": "9c8f4b36b3e2e88b",
+        "page": "",
+        "ui": "",
+        "name": "Temperature panel",
+        "order": 1,
+        "width": "4",
+        "height": "11",
+        "head": "",
+        "format": "<template>\n  <section v-if=\"p\" class=\"brp\">\n    <div class=\"brp-top\">\n      <h2>{{ p.label }}</h2>\n      <span class=\"brp-chip\" :style=\"status.style\">{{ status.text }}</span>\n    </div>\n\n    <div class=\"brp-gauge\">\n      <svg viewBox=\"0 0 200 106\" role=\"img\" :aria-label=\"'Gauge showing ' + valueText + ' ' + p.unit\">\n        <path v-for=\"a in arcs\" :key=\"a.o\" d=\"M20 100 A80 80 0 0 1 180 100\" pathLength=\"100\" fill=\"none\"\n              :stroke=\"a.c\" stroke-width=\"14\" :stroke-dasharray=\"a.len + ' 100'\" :stroke-dashoffset=\"-a.o\"></path>\n        <line :x1=\"target.x1\" :y1=\"target.y1\" :x2=\"target.x2\" :y2=\"target.y2\" stroke=\"#4C7972\" stroke-width=\"4\" stroke-linecap=\"round\"></line>\n        <line x1=\"100\" y1=\"100\" :x2=\"needle.x\" :y2=\"needle.y\" stroke=\"#A66A3F\" stroke-width=\"3\" stroke-linecap=\"round\"></line>\n        <circle cx=\"100\" cy=\"100\" r=\"6\" fill=\"#A66A3F\"></circle>\n      </svg>\n      <div class=\"brp-val\">{{ valueText }}<span>{{ p.unit }}</span></div>\n    </div>\n\n    <div class=\"brp-sp\">\n      <label :for=\"'brp-' + p.key\"><span>Target</span><b>{{ spText }} {{ p.unit }}</b></label>\n      <input type=\"range\" :id=\"'brp-' + p.key\" :min=\"p.min\" :max=\"p.max\" :step=\"p.step\"\n             :value=\"spShown\" @input=\"drag = Number($event.target.value)\" @change=\"sendSp\">\n      <div class=\"brp-range\"><span>{{ p.min }}</span><span>{{ p.max }}</span></div>\n    </div>\n\n    <div class=\"brp-trend\">\n      <div class=\"brp-legend\">\n        <span><b style=\"color:#4C7972\">&#9644;</b> Rolling mean</span>\n        <span><b style=\"color:#A66A3F\">- -</b> Setpoint</span>\n      </div>\n      <svg viewBox=\"0 0 200 64\" preserveAspectRatio=\"none\" aria-hidden=\"true\">\n        <line x1=\"0\" :y1=\"trend.sp\" x2=\"200\" :y2=\"trend.sp\" stroke=\"#A66A3F\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"></line>\n        <polyline :points=\"trend.pts\" fill=\"none\" stroke=\"#4C7972\" stroke-width=\"2\" stroke-linejoin=\"round\"></polyline>\n      </svg>\n    </div>\n\n    <button type=\"button\" class=\"brp-clear\" @click=\"clearTrend\">Clear</button>\n  </section>\n  <section v-else class=\"brp\"><h2>Waiting for data…</h2></section>\n</template>\n\n<script>\nexport default {\n  data() { return { drag: null } },\n  computed: {\n    p() { return this.msg && this.msg.payload && this.msg.payload.key ? this.msg.payload : null },\n    has() { return this.p && this.p.value !== null && this.p.value !== undefined },\n    valueText() { return this.has ? Number(this.p.value).toFixed(this.p.dec) : '--' },\n    spShown() { return this.drag !== null ? this.drag : this.p.sp },\n    spText() { return Number(this.spShown).toFixed(this.p.dec) },\n    pct() { const p = this.p, lo = p.gaugeMin, hi = p.gaugeMax; return v => Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100)) },\n    arcs() {\n      // colour bands are fixed; the target tick shows the setpoint\n      const p = this.p, t = p.bandTol\n      const R = '#ff4040', A = '#ffaf40', G = '#30c776'\n      const edges = [p.gaugeMin, p.optLo - 2 * t, p.optLo - t, p.optHi + t, p.optHi + 2 * t, p.gaugeMax].map(this.pct)\n      const cols = [R, A, G, A, R], out = []\n      for (let i = 0; i < 5; i++) {\n        const len = edges[i + 1] - edges[i]\n        if (len > 0) out.push({ o: edges[i], len: len, c: cols[i] })\n      }\n      return out\n    },\n    needle() {\n      const ang = Math.PI * (this.has ? this.pct(this.p.value) : 0) / 100\n      return { x: (100 - 62 * Math.cos(ang)).toFixed(1), y: (100 - 62 * Math.sin(ang)).toFixed(1) }\n    },\n    target() {\n      const ang = Math.PI * this.pct(this.spShown) / 100, c = Math.cos(ang), s = Math.sin(ang)\n      return { x1: (100 - 66 * c).toFixed(1), y1: (100 - 66 * s).toFixed(1),\n               x2: (100 - 95 * c).toFixed(1), y2: (100 - 95 * s).toFixed(1) }\n    },\n    status() {\n      if (!this.has) return { text: 'WAITING', style: { background: '#cdb88f', color: '#5a4630' } }\n      const d = this.p.value - this.p.sp, a = Math.abs(d), t = this.p.tol\n      if (a <= t) return { text: 'ON TARGET', style: { background: '#30c776', color: '#0a1a00' } }\n      if (a <= 2 * t) return { text: d > 0 ? 'HIGH' : 'LOW', style: { background: '#ffaf40', color: '#2a2000' } }\n      return { text: d > 0 ? 'TOO HIGH' : 'TOO LOW', style: { background: '#ff4040', color: '#240500' } }\n    },\n    trend() {\n      const h = this.p.hist || [], sp = this.p.sp\n      const vals = h.map(x => x.v).concat([sp])\n      let lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals)\n      const pad = Math.max((hi - lo) * 0.15, this.p.tol)\n      lo -= pad; hi += pad\n      const Y = v => (60 - (v - lo) / (hi - lo) * 56).toFixed(1)\n      const n = Math.max(h.length - 1, 1)\n      return { sp: Y(sp), pts: h.map((x, i) => (i * 200 / n).toFixed(1) + ',' + Y(x.v)).join(' ') }\n    }\n  },\n  watch: {\n    'p.sp'() { this.drag = null }\n  },\n  methods: {\n    sendSp() { this.send({ topic: 'setpoint', payload: this.drag }) },\n    clearTrend() { this.send({ topic: 'clear', payload: true }) }\n  }\n}\n</script>\n\n<style>\n.brp { background:#E7D8C9; border:1px solid #4C7972; border-radius:4px; padding:16px; display:flex; flex-direction:column; gap:14px; font-family:system-ui,-apple-system,\"Segoe UI\",sans-serif; color:#5a4630; box-sizing:border-box; width:100%; height:100%; overflow:hidden; }\n.brp h2 { margin:0; font-size:15px; letter-spacing:.14em; text-transform:uppercase; color:#A66A3F; }\n.brp-top { display:flex; justify-content:space-between; align-items:center; }\n.brp-chip { font-size:12px; font-weight:700; letter-spacing:.08em; padding:3px 10px; border-radius:4px; }\n.brp-gauge { position:relative; }\n.brp-gauge svg { width:100%; max-width:300px; display:block; margin:0 auto; }\n.brp-val { margin-top:6px; text-align:center; font-size:38px; font-weight:700; color:#A66A3F; line-height:1; font-variant-numeric:tabular-nums; }\n.brp-val span { font-size:15px; font-weight:400; color:#6b5a3e; margin-left:6px; }\n.brp-sp { margin-top:12px; display:flex; flex-direction:column; gap:6px; }\n.brp-sp label { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:#A66A3F; display:flex; justify-content:space-between; }\n.brp-sp input[type=range] { width:100%; accent-color:#4C7972; height:22px; margin:0; cursor:pointer; }\n.brp-range { display:flex; justify-content:space-between; font-size:11px; color:#6b5a3e; }\n.brp-trend { border-top:1px solid #cdb88f; padding-top:10px; }\n.brp-legend { display:flex; gap:14px; font-size:11px; color:#6b5a3e; margin-bottom:6px; }\n.brp-trend svg { width:100%; height:84px; display:block; }\n.brp-clear { align-self:flex-start; min-height:44px; padding:0 20px; background:#4C7972; color:#E7D8C9; border:none; border-radius:4px; font:inherit; font-size:13px; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; }\n.brp-clear:hover { background:#3d625c; }\n</style>\n",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1340,
+        "y": 420,
+        "wires": [
+            [
+                "d219127d7e3b4703"
+            ]
+        ]
+    },
+    {
+        "id": "57027c882575bc44",
+        "type": "inject",
+        "z": "deb83a57b8da7848",
+        "name": "default pH Level setpoint",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 1,
+        "topic": "setpoint",
+        "payload": "5.2",
+        "payloadType": "num",
+        "x": 880,
+        "y": 700,
+        "wires": [
+            [
+                "ed5b5b9a6b6f42c3"
+            ]
+        ]
+    },
+    {
+        "id": "ed5b5b9a6b6f42c3",
+        "type": "function",
+        "z": "deb83a57b8da7848",
+        "name": "Panel state: pH Level",
+        "func": "// Panel state for pH Level\n// Inputs: live readings (MQTT), rolling means, and \"setpoint\" / \"clear\" from the panel.\n// Output: one state object; the panel template draws everything from it.\n// min / max = slider range\nconst CFG = {key: \"ph\", label: \"pH Level\", unit: \"pH\", min: 3, max: 7,\n             // gauge scale (independent of the slider range above)\n             gaugeMin: 1, gaugeMax: 14,\n             step: 0.05, tol: 0.1, dec: 2,\n             // gauge bands: green = optimum 5.2–5.2 ± bandTol, yellow = one more bandTol each side\n             optLo: 5.1, optHi: 5.3, bandTol: 0.1};\n// DEFAULT_SP = starting slider target (midpoint of the optimum)\nconst DEFAULT_SP = 5.2, POINTS = 30;\n\nconst ctxKey = \"panel_\" + CFG.key;\nconst st = flow.get(ctxKey) || {sp: DEFAULT_SP, value: null, hist: []};\nconst topic = String(msg.topic || \"\");\n\nif (topic === \"clear\") {\n    st.hist = [];\n} else {\n    const n = Number(msg.payload);\n    if (!Number.isFinite(n)) return null;\n    if (topic === \"setpoint\") {\n        st.sp = n;\n    } else if (topic.includes(\"mean\")) {          // from \"Take rolling mean of 5\"\n        st.hist.push({t: Date.now(), v: n});\n        if (st.hist.length > POINTS) st.hist.shift();\n    } else {                                       // raw reading\n        st.value = n;\n    }\n}\nflow.set(ctxKey, st);\nreturn {payload: Object.assign({}, CFG, st, {hist: st.hist.slice()})};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1100,
+        "y": 760,
+        "wires": [
+            [
+                "9381397d9899bcd9"
+            ]
+        ]
+    },
+    {
+        "id": "9381397d9899bcd9",
+        "type": "ui-template",
+        "z": "deb83a57b8da7848",
+        "group": "e46294864d8fd19a",
+        "page": "",
+        "ui": "",
+        "name": "pH Level panel",
+        "order": 1,
+        "width": "4",
+        "height": "11",
+        "head": "",
+        "format": "<template>\n  <section v-if=\"p\" class=\"brp\">\n    <div class=\"brp-top\">\n      <h2>{{ p.label }}</h2>\n      <span class=\"brp-chip\" :style=\"status.style\">{{ status.text }}</span>\n    </div>\n\n    <div class=\"brp-gauge\">\n      <svg viewBox=\"0 0 200 106\" role=\"img\" :aria-label=\"'Gauge showing ' + valueText + ' ' + p.unit\">\n        <path v-for=\"a in arcs\" :key=\"a.o\" d=\"M20 100 A80 80 0 0 1 180 100\" pathLength=\"100\" fill=\"none\"\n              :stroke=\"a.c\" stroke-width=\"14\" :stroke-dasharray=\"a.len + ' 100'\" :stroke-dashoffset=\"-a.o\"></path>\n        <line :x1=\"target.x1\" :y1=\"target.y1\" :x2=\"target.x2\" :y2=\"target.y2\" stroke=\"#4C7972\" stroke-width=\"4\" stroke-linecap=\"round\"></line>\n        <line x1=\"100\" y1=\"100\" :x2=\"needle.x\" :y2=\"needle.y\" stroke=\"#A66A3F\" stroke-width=\"3\" stroke-linecap=\"round\"></line>\n        <circle cx=\"100\" cy=\"100\" r=\"6\" fill=\"#A66A3F\"></circle>\n      </svg>\n      <div class=\"brp-val\">{{ valueText }}<span>{{ p.unit }}</span></div>\n    </div>\n\n    <div class=\"brp-sp\">\n      <label :for=\"'brp-' + p.key\"><span>Target</span><b>{{ spText }} {{ p.unit }}</b></label>\n      <input type=\"range\" :id=\"'brp-' + p.key\" :min=\"p.min\" :max=\"p.max\" :step=\"p.step\"\n             :value=\"spShown\" @input=\"drag = Number($event.target.value)\" @change=\"sendSp\">\n      <div class=\"brp-range\"><span>{{ p.min }}</span><span>{{ p.max }}</span></div>\n    </div>\n\n    <div class=\"brp-trend\">\n      <div class=\"brp-legend\">\n        <span><b style=\"color:#4C7972\">&#9644;</b> Rolling mean</span>\n        <span><b style=\"color:#A66A3F\">- -</b> Setpoint</span>\n      </div>\n      <svg viewBox=\"0 0 200 64\" preserveAspectRatio=\"none\" aria-hidden=\"true\">\n        <line x1=\"0\" :y1=\"trend.sp\" x2=\"200\" :y2=\"trend.sp\" stroke=\"#A66A3F\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"></line>\n        <polyline :points=\"trend.pts\" fill=\"none\" stroke=\"#4C7972\" stroke-width=\"2\" stroke-linejoin=\"round\"></polyline>\n      </svg>\n    </div>\n\n    <button type=\"button\" class=\"brp-clear\" @click=\"clearTrend\">Clear</button>\n  </section>\n  <section v-else class=\"brp\"><h2>Waiting for data…</h2></section>\n</template>\n\n<script>\nexport default {\n  data() { return { drag: null } },\n  computed: {\n    p() { return this.msg && this.msg.payload && this.msg.payload.key ? this.msg.payload : null },\n    has() { return this.p && this.p.value !== null && this.p.value !== undefined },\n    valueText() { return this.has ? Number(this.p.value).toFixed(this.p.dec) : '--' },\n    spShown() { return this.drag !== null ? this.drag : this.p.sp },\n    spText() { return Number(this.spShown).toFixed(this.p.dec) },\n    pct() { const p = this.p, lo = p.gaugeMin, hi = p.gaugeMax; return v => Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100)) },\n    arcs() {\n      // colour bands are fixed; the target tick shows the setpoint\n      const p = this.p, t = p.bandTol\n      const R = '#ff4040', A = '#ffaf40', G = '#30c776'\n      const edges = [p.gaugeMin, p.optLo - 2 * t, p.optLo - t, p.optHi + t, p.optHi + 2 * t, p.gaugeMax].map(this.pct)\n      const cols = [R, A, G, A, R], out = []\n      for (let i = 0; i < 5; i++) {\n        const len = edges[i + 1] - edges[i]\n        if (len > 0) out.push({ o: edges[i], len: len, c: cols[i] })\n      }\n      return out\n    },\n    needle() {\n      const ang = Math.PI * (this.has ? this.pct(this.p.value) : 0) / 100\n      return { x: (100 - 62 * Math.cos(ang)).toFixed(1), y: (100 - 62 * Math.sin(ang)).toFixed(1) }\n    },\n    target() {\n      const ang = Math.PI * this.pct(this.spShown) / 100, c = Math.cos(ang), s = Math.sin(ang)\n      return { x1: (100 - 66 * c).toFixed(1), y1: (100 - 66 * s).toFixed(1),\n               x2: (100 - 95 * c).toFixed(1), y2: (100 - 95 * s).toFixed(1) }\n    },\n    status() {\n      if (!this.has) return { text: 'WAITING', style: { background: '#cdb88f', color: '#5a4630' } }\n      const d = this.p.value - this.p.sp, a = Math.abs(d), t = this.p.tol\n      if (a <= t) return { text: 'ON TARGET', style: { background: '#30c776', color: '#0a1a00' } }\n      if (a <= 2 * t) return { text: d > 0 ? 'HIGH' : 'LOW', style: { background: '#ffaf40', color: '#2a2000' } }\n      return { text: d > 0 ? 'TOO HIGH' : 'TOO LOW', style: { background: '#ff4040', color: '#240500' } }\n    },\n    trend() {\n      const h = this.p.hist || [], sp = this.p.sp\n      const vals = h.map(x => x.v).concat([sp])\n      let lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals)\n      const pad = Math.max((hi - lo) * 0.15, this.p.tol)\n      lo -= pad; hi += pad\n      const Y = v => (60 - (v - lo) / (hi - lo) * 56).toFixed(1)\n      const n = Math.max(h.length - 1, 1)\n      return { sp: Y(sp), pts: h.map((x, i) => (i * 200 / n).toFixed(1) + ',' + Y(x.v)).join(' ') }\n    }\n  },\n  watch: {\n    'p.sp'() { this.drag = null }\n  },\n  methods: {\n    sendSp() { this.send({ topic: 'setpoint', payload: this.drag }) },\n    clearTrend() { this.send({ topic: 'clear', payload: true }) }\n  }\n}\n</script>\n\n<style>\n.brp { background:#E7D8C9; border:1px solid #4C7972; border-radius:4px; padding:16px; display:flex; flex-direction:column; gap:14px; font-family:system-ui,-apple-system,\"Segoe UI\",sans-serif; color:#5a4630; box-sizing:border-box; width:100%; height:100%; overflow:hidden; }\n.brp h2 { margin:0; font-size:15px; letter-spacing:.14em; text-transform:uppercase; color:#A66A3F; }\n.brp-top { display:flex; justify-content:space-between; align-items:center; }\n.brp-chip { font-size:12px; font-weight:700; letter-spacing:.08em; padding:3px 10px; border-radius:4px; }\n.brp-gauge { position:relative; }\n.brp-gauge svg { width:100%; max-width:300px; display:block; margin:0 auto; }\n.brp-val { margin-top:6px; text-align:center; font-size:38px; font-weight:700; color:#A66A3F; line-height:1; font-variant-numeric:tabular-nums; }\n.brp-val span { font-size:15px; font-weight:400; color:#6b5a3e; margin-left:6px; }\n.brp-sp { margin-top:12px; display:flex; flex-direction:column; gap:6px; }\n.brp-sp label { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:#A66A3F; display:flex; justify-content:space-between; }\n.brp-sp input[type=range] { width:100%; accent-color:#4C7972; height:22px; margin:0; cursor:pointer; }\n.brp-range { display:flex; justify-content:space-between; font-size:11px; color:#6b5a3e; }\n.brp-trend { border-top:1px solid #cdb88f; padding-top:10px; }\n.brp-legend { display:flex; gap:14px; font-size:11px; color:#6b5a3e; margin-bottom:6px; }\n.brp-trend svg { width:100%; height:84px; display:block; }\n.brp-clear { align-self:flex-start; min-height:44px; padding:0 20px; background:#4C7972; color:#E7D8C9; border:none; border-radius:4px; font:inherit; font-size:13px; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; }\n.brp-clear:hover { background:#3d625c; }\n</style>\n",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1340,
+        "y": 760,
+        "wires": [
+            [
+                "ed5b5b9a6b6f42c3"
+            ]
+        ]
+    },
+    {
+        "id": "2fa919a5b7b34219",
+        "type": "inject",
+        "z": "deb83a57b8da7848",
+        "name": "default Stirring setpoint",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 1,
+        "topic": "setpoint",
+        "payload": "500",
+        "payloadType": "num",
+        "x": 880,
+        "y": 1040,
+        "wires": [
+            [
+                "4524d1204d70ec89"
+            ]
+        ]
+    },
+    {
+        "id": "4524d1204d70ec89",
+        "type": "function",
+        "z": "deb83a57b8da7848",
+        "name": "Panel state: Stirring",
+        "func": "// Panel state for Stirring\n// Inputs: live readings (MQTT), rolling means, and \"setpoint\" / \"clear\" from the panel.\n// Output: one state object; the panel template draws everything from it.\n// min / max = slider range\nconst CFG = {key: \"stirring\", label: \"Stirring\", unit: \"RPM\", min: 500, max: 1000,\n             // gauge scale (independent of the slider range above)\n             gaugeMin: 0, gaugeMax: 2000,\n             step: 10, tol: 20.0, dec: 0,\n             // gauge bands: green = optimum 500–500 ± bandTol, yellow = one more bandTol each side\n             optLo: 500, optHi: 500, bandTol: 20};\n// DEFAULT_SP = starting slider target (midpoint of the optimum)\nconst DEFAULT_SP = 500, POINTS = 30;\n\nconst ctxKey = \"panel_\" + CFG.key;\nconst st = flow.get(ctxKey) || {sp: DEFAULT_SP, value: null, hist: []};\nconst topic = String(msg.topic || \"\");\n\nif (topic === \"clear\") {\n    st.hist = [];\n} else {\n    const n = Number(msg.payload);\n    if (!Number.isFinite(n)) return null;\n    if (topic === \"setpoint\") {\n        st.sp = n;\n    } else if (topic.includes(\"mean\")) {          // from \"Take rolling mean of 5\"\n        st.hist.push({t: Date.now(), v: n});\n        if (st.hist.length > POINTS) st.hist.shift();\n    } else {                                       // raw reading\n        st.value = n;\n    }\n}\nflow.set(ctxKey, st);\nreturn {payload: Object.assign({}, CFG, st, {hist: st.hist.slice()})};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1100,
+        "y": 1100,
+        "wires": [
+            [
+                "a992a908fa8c311b"
+            ]
+        ]
+    },
+    {
+        "id": "a992a908fa8c311b",
+        "type": "ui-template",
+        "z": "deb83a57b8da7848",
+        "group": "90a21e98998b3441",
+        "page": "",
+        "ui": "",
+        "name": "Stirring panel",
+        "order": 1,
+        "width": "4",
+        "height": "11",
+        "head": "",
+        "format": "<template>\n  <section v-if=\"p\" class=\"brp\">\n    <div class=\"brp-top\">\n      <h2>{{ p.label }}</h2>\n      <span class=\"brp-chip\" :style=\"status.style\">{{ status.text }}</span>\n    </div>\n\n    <div class=\"brp-gauge\">\n      <svg viewBox=\"0 0 200 106\" role=\"img\" :aria-label=\"'Gauge showing ' + valueText + ' ' + p.unit\">\n        <path v-for=\"a in arcs\" :key=\"a.o\" d=\"M20 100 A80 80 0 0 1 180 100\" pathLength=\"100\" fill=\"none\"\n              :stroke=\"a.c\" stroke-width=\"14\" :stroke-dasharray=\"a.len + ' 100'\" :stroke-dashoffset=\"-a.o\"></path>\n        <line :x1=\"target.x1\" :y1=\"target.y1\" :x2=\"target.x2\" :y2=\"target.y2\" stroke=\"#4C7972\" stroke-width=\"4\" stroke-linecap=\"round\"></line>\n        <line x1=\"100\" y1=\"100\" :x2=\"needle.x\" :y2=\"needle.y\" stroke=\"#A66A3F\" stroke-width=\"3\" stroke-linecap=\"round\"></line>\n        <circle cx=\"100\" cy=\"100\" r=\"6\" fill=\"#A66A3F\"></circle>\n      </svg>\n      <div class=\"brp-val\">{{ valueText }}<span>{{ p.unit }}</span></div>\n    </div>\n\n    <div class=\"brp-sp\">\n      <label :for=\"'brp-' + p.key\"><span>Target</span><b>{{ spText }} {{ p.unit }}</b></label>\n      <input type=\"range\" :id=\"'brp-' + p.key\" :min=\"p.min\" :max=\"p.max\" :step=\"p.step\"\n             :value=\"spShown\" @input=\"drag = Number($event.target.value)\" @change=\"sendSp\">\n      <div class=\"brp-range\"><span>{{ p.min }}</span><span>{{ p.max }}</span></div>\n    </div>\n\n    <div class=\"brp-trend\">\n      <div class=\"brp-legend\">\n        <span><b style=\"color:#4C7972\">&#9644;</b> Rolling mean</span>\n        <span><b style=\"color:#A66A3F\">- -</b> Setpoint</span>\n      </div>\n      <svg viewBox=\"0 0 200 64\" preserveAspectRatio=\"none\" aria-hidden=\"true\">\n        <line x1=\"0\" :y1=\"trend.sp\" x2=\"200\" :y2=\"trend.sp\" stroke=\"#A66A3F\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"></line>\n        <polyline :points=\"trend.pts\" fill=\"none\" stroke=\"#4C7972\" stroke-width=\"2\" stroke-linejoin=\"round\"></polyline>\n      </svg>\n    </div>\n\n    <button type=\"button\" class=\"brp-clear\" @click=\"clearTrend\">Clear</button>\n  </section>\n  <section v-else class=\"brp\"><h2>Waiting for data…</h2></section>\n</template>\n\n<script>\nexport default {\n  data() { return { drag: null } },\n  computed: {\n    p() { return this.msg && this.msg.payload && this.msg.payload.key ? this.msg.payload : null },\n    has() { return this.p && this.p.value !== null && this.p.value !== undefined },\n    valueText() { return this.has ? Number(this.p.value).toFixed(this.p.dec) : '--' },\n    spShown() { return this.drag !== null ? this.drag : this.p.sp },\n    spText() { return Number(this.spShown).toFixed(this.p.dec) },\n    pct() { const p = this.p, lo = p.gaugeMin, hi = p.gaugeMax; return v => Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100)) },\n    arcs() {\n      // colour bands are fixed; the target tick shows the setpoint\n      const p = this.p, t = p.bandTol\n      const R = '#ff4040', A = '#ffaf40', G = '#30c776'\n      const edges = [p.gaugeMin, p.optLo - 2 * t, p.optLo - t, p.optHi + t, p.optHi + 2 * t, p.gaugeMax].map(this.pct)\n      const cols = [R, A, G, A, R], out = []\n      for (let i = 0; i < 5; i++) {\n        const len = edges[i + 1] - edges[i]\n        if (len > 0) out.push({ o: edges[i], len: len, c: cols[i] })\n      }\n      return out\n    },\n    needle() {\n      const ang = Math.PI * (this.has ? this.pct(this.p.value) : 0) / 100\n      return { x: (100 - 62 * Math.cos(ang)).toFixed(1), y: (100 - 62 * Math.sin(ang)).toFixed(1) }\n    },\n    target() {\n      const ang = Math.PI * this.pct(this.spShown) / 100, c = Math.cos(ang), s = Math.sin(ang)\n      return { x1: (100 - 66 * c).toFixed(1), y1: (100 - 66 * s).toFixed(1),\n               x2: (100 - 95 * c).toFixed(1), y2: (100 - 95 * s).toFixed(1) }\n    },\n    status() {\n      if (!this.has) return { text: 'WAITING', style: { background: '#cdb88f', color: '#5a4630' } }\n      const d = this.p.value - this.p.sp, a = Math.abs(d), t = this.p.tol\n      if (a <= t) return { text: 'ON TARGET', style: { background: '#30c776', color: '#0a1a00' } }\n      if (a <= 2 * t) return { text: d > 0 ? 'HIGH' : 'LOW', style: { background: '#ffaf40', color: '#2a2000' } }\n      return { text: d > 0 ? 'TOO HIGH' : 'TOO LOW', style: { background: '#ff4040', color: '#240500' } }\n    },\n    trend() {\n      const h = this.p.hist || [], sp = this.p.sp\n      const vals = h.map(x => x.v).concat([sp])\n      let lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals)\n      const pad = Math.max((hi - lo) * 0.15, this.p.tol)\n      lo -= pad; hi += pad\n      const Y = v => (60 - (v - lo) / (hi - lo) * 56).toFixed(1)\n      const n = Math.max(h.length - 1, 1)\n      return { sp: Y(sp), pts: h.map((x, i) => (i * 200 / n).toFixed(1) + ',' + Y(x.v)).join(' ') }\n    }\n  },\n  watch: {\n    'p.sp'() { this.drag = null }\n  },\n  methods: {\n    sendSp() { this.send({ topic: 'setpoint', payload: this.drag }) },\n    clearTrend() { this.send({ topic: 'clear', payload: true }) }\n  }\n}\n</script>\n\n<style>\n.brp { background:#E7D8C9; border:1px solid #4C7972; border-radius:4px; padding:16px; display:flex; flex-direction:column; gap:14px; font-family:system-ui,-apple-system,\"Segoe UI\",sans-serif; color:#5a4630; box-sizing:border-box; width:100%; height:100%; overflow:hidden; }\n.brp h2 { margin:0; font-size:15px; letter-spacing:.14em; text-transform:uppercase; color:#A66A3F; }\n.brp-top { display:flex; justify-content:space-between; align-items:center; }\n.brp-chip { font-size:12px; font-weight:700; letter-spacing:.08em; padding:3px 10px; border-radius:4px; }\n.brp-gauge { position:relative; }\n.brp-gauge svg { width:100%; max-width:300px; display:block; margin:0 auto; }\n.brp-val { margin-top:6px; text-align:center; font-size:38px; font-weight:700; color:#A66A3F; line-height:1; font-variant-numeric:tabular-nums; }\n.brp-val span { font-size:15px; font-weight:400; color:#6b5a3e; margin-left:6px; }\n.brp-sp { margin-top:12px; display:flex; flex-direction:column; gap:6px; }\n.brp-sp label { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:#A66A3F; display:flex; justify-content:space-between; }\n.brp-sp input[type=range] { width:100%; accent-color:#4C7972; height:22px; margin:0; cursor:pointer; }\n.brp-range { display:flex; justify-content:space-between; font-size:11px; color:#6b5a3e; }\n.brp-trend { border-top:1px solid #cdb88f; padding-top:10px; }\n.brp-legend { display:flex; gap:14px; font-size:11px; color:#6b5a3e; margin-bottom:6px; }\n.brp-trend svg { width:100%; height:84px; display:block; }\n.brp-clear { align-self:flex-start; min-height:44px; padding:0 20px; background:#4C7972; color:#E7D8C9; border:none; border-radius:4px; font:inherit; font-size:13px; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; }\n.brp-clear:hover { background:#3d625c; }\n</style>\n",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1340,
+        "y": 1100,
+        "wires": [
+            [
+                "4524d1204d70ec89"
+            ]
+        ]
+    },
+    {
+        "id": "e3977ec932d30ca4",
+        "type": "function",
+        "z": "deb83a57b8da7848",
+        "name": "Log averager",
+        "func": "// Collects raw readings, and on each \"tick\" writes one averaged row\nconst KEYS = [\"temperature\", \"pH\", \"motorSpeed\"];\nconst acc = flow.get(\"log_acc\") || {};\n\nif (msg.topic !== \"tick\") {\n    const v = Number(msg.payload);\n    if (!Number.isFinite(v)) return null;\n    const k = String(msg.topic).split(\"/\").pop();   // bioreactor/pH -> pH\n    acc[k] = acc[k] || { sum: 0, n: 0 };\n    acc[k].sum += v; acc[k].n += 1;\n    flow.set(\"log_acc\", acc);\n    return null;\n}\n\n// tick: build the row, then reset\nconst now = new Date();\nconst day = now.toISOString().slice(0, 10);\nconst cols = KEYS.map(k => acc[k] && acc[k].n ? (acc[k].sum / acc[k].n).toFixed(2) : \"\");\nflow.set(\"log_acc\", {});\n\nmsg.filename = `/Users/michael/bioreactor-logs/bioreactor_${day}.csv`;\nconst row = [now.toISOString(), ...cols].join(\",\");\nconst header = fs.existsSync(msg.filename) ? \"\" : \"timestamp,temperature,pH,motorSpeed\\n\";\nmsg.payload = header + row;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "fs",
+                "module": "fs"
+            }
+        ],
+        "x": 810,
+        "y": 1180,
+        "wires": [
+            [
+                "004a9f88f91fbf3f"
+            ]
+        ]
+    },
+    {
+        "id": "004a9f88f91fbf3f",
+        "type": "file",
+        "z": "deb83a57b8da7848",
+        "name": "write Log",
+        "filename": "filename",
+        "filenameType": "msg",
+        "appendNewline": true,
+        "createDir": true,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 1020,
+        "y": 1180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e73f9638d5dbd43d",
+        "type": "inject",
+        "z": "deb83a57b8da7848",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "tick",
+        "payload": "",
+        "payloadType": "date",
+        "x": 580,
+        "y": 1220,
+        "wires": [
+            [
+                "e3977ec932d30ca4"
+            ]
+        ]
+    },
+    {
+        "id": "ed3a1b8fa4e48f4b",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.36.1"
+        }
+    }
+]
