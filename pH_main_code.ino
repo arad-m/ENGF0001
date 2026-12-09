@@ -4,8 +4,8 @@ const byte Pump2Pin = 4;    // base (pump B) on D4
 const byte pHPin    = A0;
 
 // ---------- Calibration (Nano, two-point 4 / 7, checked at pH 10) ----------
-const float KpH = 0.010430;   // pH per mV
-float pHOffset  = -13.611;
+const float KpH = 0.011257;
+float pHOffset  = -15.677;
 
 // ---------- Control settings ----------
 float pHHi = 5.3;                               // above this -> add acid
