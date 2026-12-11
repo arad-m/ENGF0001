@@ -1,0 +1,128 @@
+#include <Arduino.h>
+// Select "By Arduino pin" in the IDE so numeric pin 8 refers to D8.
+const byte thermistorPin = A4, heaterPin = 8;
+const float Tset = 35;                    // Target temperature in °C
+const float Vcc = 3.3;                   // Replace with the measured divider supply voltage
+const float R = 10000, Ro = 10000, To = 25, beta = 4220;
+// R is the fixed resistor. Ro is the NTC resistance at To (25 °C).
+// Both resistances are in ohms and beta is in kelvin.
+
+const float Vsupply = 12.0, Rheater = 3.0;
+const float Pfull = Vsupply * Vsupply / Rheater; // Nominal on-state power in W
+const float Pmax = 30;                   // Limit on requested average power in W
+// Simulator starting gains. Tune them for the physical vessel.
+const float kp = 42.5f;                    // W / °C
+const float ki = 0.0125f;                  // W / (°C s)
+const float kd = 12.0f;                   // W s / °C
+const float tauD = 2.0f;                  // Derivative filter time constant in seconds
+const unsigned long Ts_us = 100000UL;   // Run the controller about every 100 ms
+const unsigned long reportIntervalUs = 1000000UL; // Print once per second
+const float minSensorC = 0.0, maxSensorC = 60.0; // Plausible range for this setup
+
+// T and Tprev are temperatures. dTfilt is filtered °C/s. I is integral power in W.
+float Tprev = NAN, dTfilt = 0, I = 0;
+unsigned long lastTime;
+unsigned long lastReportTime;
+
+float readThermistorMilliVolts() {
+  // Average 16 calibrated ADC readings in millivolts.
+  float mv = 0;
+  for (int i = 0; i < 16; i++) mv += analogReadMilliVolts(thermistorPin);
+  return mv / 16.0;
+}
+
+float temperatureFromMilliVolts(float millivolts) {
+  const float Vadc = millivolts / 1000.0;
+  // Divider wiring is 3V3 -> fixed resistor -> A4 -> NTC -> GND.
+  if (!(Vadc > 0.0f && Vadc < Vcc)) {
+    return NAN;
+  }
+  float Rth = R * Vadc / (Vcc - Vadc);
+  // Convert resistance to kelvin using the beta equation, then to °C.
+  return 1.0 / (1.0/(To + 273) + log(Rth/Ro)/beta) - 273;
+}
+
+void printReadings(float tempC, float watts, float millivolts, int pwm,
+                   float pWatts, float iWatts, float dWatts, const char* status) {
+  Serial.print("Temperature (C): "); Serial.print(tempC);
+  Serial.print(" | Target (C): "); Serial.print(Tset);
+  Serial.print(" | Requested heater power (W): "); Serial.print(watts);
+  Serial.print(" | Thermistor A4 (mV): "); Serial.print(millivolts);
+  Serial.print(" | Heater D8 PWM (0-1023): "); Serial.print(pwm);
+  Serial.print(" | P (W): "); Serial.print(pWatts);
+  Serial.print(" | I (W): "); Serial.print(iWatts);
+  Serial.print(" | D (W): "); Serial.print(dWatts);
+  Serial.print(" | Sensor status: "); Serial.println(status);
+}
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(heaterPin, OUTPUT);
+//#if ESP_ARDUINO_VERSION_MAJOR >= 3
+  //analogWriteResolution(heaterPin, 10);  // Version 3 takes a pin and resolution
+//#else
+  analogWriteResolution(10);             // Arduino's Nano ESP32 2.x core takes one argument
+//#endif
+  analogWrite(heaterPin, 0);              // Start with zero heater duty
+  analogSetPinAttenuation(thermistorPin, ADC_11db);
+  lastTime = micros();                   // Start the sample timer
+  lastReportTime = lastTime;
+}
+
+void loop() {
+  unsigned long now = micros();
+  if (now - lastTime >= Ts_us) {
+    // Use the actual elapsed time in seconds for the I and D calculations.
+    float dt = (now - lastTime) * 1e-6;
+    lastTime = now;
+    const bool reportDue = now - lastReportTime >= reportIntervalUs;
+    if (reportDue) {
+      lastReportTime = now;
+    }
+
+    const float millivolts = readThermistorMilliVolts();
+    const float T = temperatureFromMilliVolts(millivolts)+0.75;
+    if (!isfinite(T) || T < minSensorC || T > maxSensorC) {
+      analogWrite(heaterPin, 0);
+      Tprev = NAN;
+      dTfilt = I = 0;
+      const char* status = "FAULT: Temperature outside expected range";
+      if (millivolts <= 0.0f) {
+        status = "FAULT: A4 at or below zero";
+      } else if (millivolts >= Vcc * 1000.0f) {
+        status = "FAULT: A4 at or above divider supply";
+      }
+      if (reportDue) {
+        printReadings(T, 0.0f, millivolts, 0, 0.0f, 0.0f, 0.0f, status);
+      }
+      return;
+    }
+    float e = Tset - T;                  // Positive when the vessel is too cold
+
+    // Smooth the measured temperature slope. Rising temperature reduces
+    // the heater command through this term when kd is greater than zero.
+    float dT = isfinite(Tprev) ? (T - Tprev) / dt : 0.0f;
+    Tprev = T;
+    dTfilt += (dt / (tauD + dt)) * (dT - dTfilt);
+    float D = -kd * dTfilt;
+
+    // Integrate only when the change does not push farther into saturation.
+    const float P = kp * e;
+    const float integralChange = ki * e * dt;
+    const float proposed = P + I + integralChange + D;
+    if ((proposed >= 0 || integralChange > 0) &&
+        (proposed <= Pmax || integralChange < 0)) {
+      I += integralChange;
+    }
+    const float u = constrain(P + I + D, 0.0f, Pmax);
+
+    // Duty = requested average watts / nominal on-state watts.
+    // At 12 V and 3 ohms, 30 W corresponds to 62.5% duty (PWM code 639).
+    const int pwm = u / Pfull * 1023.0;
+    analogWrite(heaterPin, pwm);
+
+    if (reportDue) {
+      printReadings(T, u, millivolts, pwm, P, I, D, "OK");
+    }
+  }
+}
